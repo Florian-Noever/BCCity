@@ -27,6 +27,7 @@ import { createModelBatch } from './model-batch';
 import { ModelLibrary } from './model-library';
 import { GROUND_COLOR, SKY_COLOR, buildingTint } from './palette';
 import { buildingPlacements, outskirtTiles, roadPlacements, sceneryPlacements } from './placements';
+import { detectRenderQuality } from './render-quality';
 import { VehicleLayer } from './vehicle-layer';
 
 const VIEW_SIZE = 28;
@@ -55,17 +56,18 @@ export class CityRenderer {
     #city: CityState | undefined;
 
     constructor(container: HTMLElement, maxVehicles: number) {
+        const quality = detectRenderQuality();
         this.#container = container;
-        this.#renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-        this.#renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        this.#renderer.shadowMap.enabled = true;
+        this.#renderer = new WebGLRenderer({ antialias: quality.antialias, powerPreference: 'high-performance' });
+        this.#renderer.setPixelRatio(Math.min(window.devicePixelRatio, quality.maxPixelRatio));
+        this.#renderer.shadowMap.enabled = quality.shadows;
         this.#renderer.shadowMap.type = PCFShadowMap;
         this.#renderer.domElement.classList.add('cc-canvas');
         container.append(this.#renderer.domElement);
 
         this.#scene.background = new Color(SKY_COLOR);
         this.#scene.add(new HemisphereLight('#f4f8ff', '#8d9a7a', 1.6));
-        this.#sun.castShadow = true;
+        this.#sun.castShadow = quality.shadows;
         this.#sun.shadow.mapSize.set(2048, 2048);
         this.#sun.shadow.bias = -0.0005;
         this.#sun.shadow.normalBias = 0.02;

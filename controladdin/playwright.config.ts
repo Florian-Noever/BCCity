@@ -1,10 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const executablePath = process.env['PLAYWRIGHT_CHROMIUM_PATH'];
+const isCi = process.env['CI'] !== undefined;
 
 export default defineConfig({
     testDir: 'e2e',
-    forbidOnly: process.env['CI'] !== undefined,
+    timeout: isCi ? 60_000 : 30_000,
+    forbidOnly: isCi,
     reporter: [['list']],
     use: {
         baseURL: 'http://127.0.0.1:5199',
@@ -18,7 +20,7 @@ export default defineConfig({
     webServer: {
         command: 'node scripts/build.ts --serve --port 5199',
         url: 'http://127.0.0.1:5199/index.html',
-        reuseExistingServer: process.env['CI'] === undefined,
+        reuseExistingServer: !isCi,
         timeout: 60_000,
     },
 });

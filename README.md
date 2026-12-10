@@ -150,6 +150,8 @@ ESLint enforces the layer boundaries:
 - It centres each model on its tile and fits it to the lot.
 
 The renderer draws buildings, roads, trees and vehicles with a few `BatchedMesh`es and one flat-shaded material.
+When WebGL runs on a software renderer, it turns off shadows and antialiasing so the city stays responsive. This
+happens on CI runners and on virtual desktops without a GPU.
 
 ## License
 
