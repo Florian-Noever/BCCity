@@ -1,0 +1,17 @@
+node_modules/
+.alpackages/
+.alcache/
+.altestrunner/
+.snapshots/
+.output/
+*.app
+rad.json
+*.g.xlf
+
+app/src/ControlAddIn/dist/
+controladdin/dev/build/
+controladdin/coverage/
+controladdin/playwright-report/
+controladdin/test-results/
+controladdin/.cache/
+.altool/

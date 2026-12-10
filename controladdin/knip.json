@@ -1,0 +1,9 @@
+{
+    "$schema": "https://unpkg.com/knip@6/schema.json",
+    "entry": ["src/startup.ts", "dev/fake-nav-host.ts"],
+    "project": ["src/**/*.ts", "scripts/**/*.ts", "test/**/*.ts", "e2e/**/*.ts", "dev/**/*.ts"],
+    "ignoreExportsUsedInFile": {
+        "interface": true,
+        "type": true
+    }
+}

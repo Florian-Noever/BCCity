@@ -1,0 +1,7 @@
+coverage/
+dev/build/
+playwright-report/
+test-results/
+src/assets/generated/
+assets/
+package-lock.json

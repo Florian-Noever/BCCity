@@ -1,0 +1,33 @@
+{
+    "id": "703baa3a-0618-4816-ae05-d217d129feaf",
+    "name": "Central City",
+    "publisher": "Florian Noever",
+    "version": "0.1.0.0",
+    "brief": "Your ERP, but alive: Business Central as a living 3D city.",
+    "description": "Central City renders the company as a procedurally generated 3D city. Postings, payments, emails and job queue runs drive vehicles through the streets, and unresolved problems stay visible as incidents until they are fixed in Business Central.",
+    "privacyStatement": "",
+    "EULA": "",
+    "help": "",
+    "url": "",
+    "logo": "",
+    "dependencies": [],
+    "screenshots": [],
+    "platform": "26.0.0.0",
+    "application": "26.0.0.0",
+    "idRanges": [{ "from": 60000, "to": 60099 }],
+    "internalsVisibleTo": [
+        {
+            "id": "6f260e3d-2b98-4fc9-b647-c0fc532414be",
+            "name": "Central City Tests",
+            "publisher": "Florian Noever"
+        }
+    ],
+    "resourceExposurePolicy": {
+        "allowDebugging": true,
+        "allowDownloadingSource": true,
+        "includeSourceInSymbolFile": true
+    },
+    "runtime": "15.0",
+    "target": "Cloud",
+    "features": ["NoImplicitWith", "TranslationFile", "GenerateCaptions"]
+}

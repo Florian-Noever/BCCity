@@ -1,0 +1,32 @@
+{
+    "schemaVersion": 1,
+    "requestId": "a1b2c3-7",
+    "cursor": "1|IL~1042~2026-12-10T09:14:40.000Z~1043,1044,1045|CL~388~~",
+    "hasMore": false,
+    "events": [
+        {
+            "id": "IL-1041",
+            "storyKey": "S-ORD101005",
+            "occurredAt": "2026-12-10T09:15:00.000Z",
+            "operation": "SalesShipment",
+            "status": "Completed",
+            "source": { "kind": "Location", "id": "6d3f1a52-1f0e-4f37-9c3e-0d2f6a1b7c11", "no": "BLUE" },
+            "destination": { "kind": "Customer", "id": "0c9a8d1e-5b7f-4f1e-8a2b-3c4d5e6f7a8b", "no": "10000" },
+            "record": { "tableNo": 110, "systemId": "1f2e3d4c-5b6a-4987-8a9b-0c1d2e3f4a5b" },
+            "documentNo": "102043",
+            "quantity": 12
+        },
+        {
+            "id": "CL-388",
+            "storyKey": "S-ORD101005",
+            "occurredAt": "2026-12-10T09:15:02.000Z",
+            "operation": "SalesInvoice",
+            "status": "Completed",
+            "destination": { "kind": "Customer", "id": "0c9a8d1e-5b7f-4f1e-8a2b-3c4d5e6f7a8b", "no": "10000" },
+            "record": { "tableNo": 112, "systemId": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d" },
+            "documentNo": "103018",
+            "amount": 4218.5
+        }
+    ],
+    "stall": { "since": "2026-12-10T09:14:40.000Z", "pending": 3 }
+}

@@ -1,0 +1,46 @@
+{
+    "id": "6f260e3d-2b98-4fc9-b647-c0fc532414be",
+    "name": "Central City Tests",
+    "publisher": "Florian Noever",
+    "version": "0.1.0.0",
+    "brief": "Automated tests for Central City.",
+    "description": "Automated tests for the Central City extension: feed cursor, event reader, snapshot and navigation, validated against the shared contract fixtures.",
+    "privacyStatement": "",
+    "EULA": "",
+    "help": "",
+    "url": "",
+    "logo": "",
+    "dependencies": [
+        {
+            "id": "703baa3a-0618-4816-ae05-d217d129feaf",
+            "name": "Central City",
+            "publisher": "Florian Noever",
+            "version": "0.1.0.0"
+        },
+        {
+            "id": "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
+            "name": "Library Assert",
+            "publisher": "Microsoft",
+            "version": "26.0.0.0"
+        },
+        {
+            "id": "5d86850b-0d76-4eca-bd7b-951ad998e997",
+            "name": "Tests-TestLibraries",
+            "publisher": "Microsoft",
+            "version": "26.0.0.0"
+        }
+    ],
+    "screenshots": [],
+    "platform": "26.0.0.0",
+    "application": "26.0.0.0",
+    "idRanges": [{ "from": 60100, "to": 60149 }],
+    "resourceFolders": ["fixtures"],
+    "resourceExposurePolicy": {
+        "allowDebugging": true,
+        "allowDownloadingSource": true,
+        "includeSourceInSymbolFile": true
+    },
+    "runtime": "15.0",
+    "target": "Cloud",
+    "features": ["NoImplicitWith"]
+}

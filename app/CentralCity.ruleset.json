@@ -1,0 +1,21 @@
+{
+    "name": "Central City",
+    "description": "Analyzer rules for Central City.",
+    "rules": [
+        {
+            "id": "PTE0012",
+            "action": "None",
+            "justification": "internalsVisibleTo only names the Central City test app; access modifiers are not used as a security boundary."
+        },
+        {
+            "id": "AC0031",
+            "action": "None",
+            "justification": "Central City reads with the signed-in user's own permissions and must never grant indirect read access through a Permissions property."
+        },
+        {
+            "id": "AC0019",
+            "action": "None",
+            "justification": "The contract enums have no blank value: their names are serialized to the control add-in."
+        }
+    ]
+}

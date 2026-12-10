@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  controladdin:
+    name: Control add-in (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 26]
+    defaults:
+      run:
+        working-directory: controladdin
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: controladdin/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: e2e-node-${{ matrix.node }}
+          path: controladdin/test-results/
+          if-no-files-found: ignore
+
+  al:
+    name: AL apps (BC ${{ matrix.bc }}, ${{ matrix.symbols }} symbols)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - bc: 26
+            symbols: lowest
+          - bc: 29
+            symbols: highest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: controladdin/.nvmrc
+          cache: npm
+          cache-dependency-path: controladdin/package-lock.json
+      - name: Build the control add-in bundle
+        working-directory: controladdin
+        run: |
+          npm ci
+          npm run build
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/cache@v6
+        with:
+          path: .altool
+          key: altool-${{ runner.os }}-${{ hashFiles('scripts/compile-al.sh', 'scripts/al-toolchain.py') }}
+      - name: Compile the app and the test app with all analyzers
+        run: scripts/compile-al.sh ${{ matrix.bc }} ${{ matrix.symbols }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: central-city-bc${{ matrix.bc }}-${{ matrix.symbols }}
+          path: |
+            .output/bc${{ matrix.bc }}-${{ matrix.symbols }}/*.app
+            .output/bc${{ matrix.bc }}-${{ matrix.symbols }}/*.errorlog.json
+          include-hidden-files: true
+          if-no-files-found: ignore

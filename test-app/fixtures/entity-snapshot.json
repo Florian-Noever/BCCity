@@ -1,0 +1,34 @@
+{
+    "schemaVersion": 1,
+    "requestId": "a1b2c3-1",
+    "part": "Entities",
+    "restricted": ["Vendor"],
+    "truncated": false,
+    "entities": [
+        {
+            "kind": "Company",
+            "id": "2b7a1c90-8e3f-4d6a-9b2c-7e1f0a3d5c4b",
+            "no": "CRONUS",
+            "name": "CRONUS International Ltd.",
+            "createdAt": "2024-01-01T00:00:00.000Z"
+        },
+        {
+            "kind": "Customer",
+            "id": "0c9a8d1e-5b7f-4f1e-8a2b-3c4d5e6f7a8b",
+            "no": "10000",
+            "name": "Adatum Corporation",
+            "createdAt": "2024-02-03T10:00:00.000Z",
+            "revenue": 125000.5,
+            "blocked": false,
+            "record": { "tableNo": 18, "systemId": "0c9a8d1e-5b7f-4f1e-8a2b-3c4d5e6f7a8b" }
+        },
+        {
+            "kind": "Location",
+            "id": "6d3f1a52-1f0e-4f37-9c3e-0d2f6a1b7c11",
+            "no": "BLUE",
+            "name": "Blue Warehouse",
+            "createdAt": "2024-01-02T08:00:00.000Z",
+            "record": { "tableNo": 14, "systemId": "6d3f1a52-1f0e-4f37-9c3e-0d2f6a1b7c11" }
+        }
+    ]
+}

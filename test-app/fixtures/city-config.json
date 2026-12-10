@@ -1,0 +1,9 @@
+{
+    "schemaVersion": 1,
+    "mode": "Live",
+    "companyName": "CRONUS International Ltd.",
+    "sandbox": true,
+    "minAnimationSeconds": 6,
+    "maxVehicles": 150,
+    "poll": { "busyMs": 3000, "idleMs": 12000, "hiddenMs": 45000 }
+}

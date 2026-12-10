@@ -1,0 +1,12 @@
+{
+    "name": "Central City Tests",
+    "description": "Analyzer rules for the Central City test app.",
+    "includedRuleSets": [{ "action": "Default", "path": "../app/CentralCity.ruleset.json" }],
+    "rules": [
+        {
+            "id": "AC0010",
+            "action": "None",
+            "justification": "Test codeunits run under the test runner and are never assigned to users."
+        }
+    ]
+}
